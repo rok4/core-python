@@ -1,3 +1,8 @@
+## 2.2.4
+
+### [Added]
+* Module `storage` : définition de la région S3 via la variable d'environnement  `ROK4_S3_REGION`
+
 ## 2.2.3
 
 ### [Changed]
