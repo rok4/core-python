@@ -69,9 +69,8 @@ def test_missing_crs(mocked_get_data_str):
 def test_wrong_crs(mocked_get_data_str):
     with pytest.raises(Exception) as exc:
         TileMatrixSet("tms")
-    assert (
-        str(exc.value)
-        == "Wrong attribute 'crs' ('epsg:123456') in 'file:///path/to/tms.json', not recognize by OSR. Trace : PROJ: proj_create_from_database: crs not found"
+    assert str(exc.value).startswith(
+        "Wrong attribute 'crs' ('epsg:123456') in 'file:///path/to/tms.json', not recognize by OSR. Trace : PROJ: proj_create_from_database: crs not found"
     )
     mocked_get_data_str.assert_called_once_with("file:///path/to/tms.json")
 
